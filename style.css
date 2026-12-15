@@ -91,7 +91,6 @@ main { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 .meta { margin: 0; font-size: .82rem; opacity: .85; }
 .note { margin: 0; font-size: .78rem; opacity: .85; }
 
-.backup { display: block; margin: 14px 0 0; text-align: center; font-size: .85rem; color: var(--ink); opacity: .75; text-decoration: underline; }
 .card-wrap.soon .card { background: transparent; border: 0; padding: 40px 24px; align-items: center; justify-content: center; text-align: center;
   min-height: 280px; -webkit-mask: none; mask: none; outline: 3px dashed rgba(38, 33, 28, .5); outline-offset: -10px; }
 .card-wrap.soon { filter: none; }
