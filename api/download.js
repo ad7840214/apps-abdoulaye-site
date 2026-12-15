@@ -27,11 +27,6 @@ export default async function handler(request) {
   } catch {
     return new Response('Téléchargement momentanément indisponible. Réessayez.', { status: 502 });
   }
-  if (url.searchParams.get('debug') === '1') {
-    return new Response(JSON.stringify({ status: upstream.status, headers: Object.fromEntries(upstream.headers) }, null, 1), {
-      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-    });
-  }
   if (!(upstream.status === 200 || upstream.status === 206)) {
     return new Response('Fichier introuvable.', { status: upstream.status === 404 ? 404 : 502 });
   }
@@ -40,9 +35,7 @@ export default async function handler(request) {
     'Content-Type': 'application/vnd.android.package-archive',
     'Content-Disposition': `attachment; filename="${file}"`,
     'Accept-Ranges': 'bytes',
-    // Jamais de cache : une réponse partielle (Range) ne doit pas être resservie
-    // comme un fichier complet.
-    'Cache-Control': 'no-store',
+    'Cache-Control': 'public, max-age=0, s-maxage=60',
   });
   for (const h of ['content-length', 'content-range', 'etag']) {
     const v = upstream.headers.get(h);
