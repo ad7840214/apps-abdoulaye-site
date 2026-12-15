@@ -11,8 +11,28 @@
       "color": "tomato",
       "tag": "faso-code",
       "file": "FasoCode.apk",
-      "labels": ["Android", "Gratuit", "Sans pub"],
+      "labels": [
+        "Android",
+        "Gratuit",
+        "Sans pub"
+      ],
       "note": "Non affilié aux opérateurs."
+    },
+    {
+      "id": "moyenneci",
+      "name": "MoyenneCI",
+      "tagline": "Ta moyenne en direct, sans internet.",
+      "description": "Calculatrice de moyennes pour les Terminales A1, A2, C et D de Côte d’Ivoire : entre tes notes, vois ta moyenne et ta MGA tout de suite.",
+      "icon": "assets/moyenneci.png",
+      "color": "teal",
+      "tag": "moyenneci",
+      "file": "MoyenneCI.apk",
+      "labels": [
+        "Android",
+        "Gratuit",
+        "Sans pub"
+      ],
+      "note": "Coefficients A2 vérifiés ; A1, C et D estimés."
     }
   ]
 }
