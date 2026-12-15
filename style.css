@@ -1,0 +1,132 @@
+/* Style « papier découpé » : formes superposées, bords déchirés, ombres nettes,
+   petits angles, adhésif. Tout est en CSS, aucune image requise. */
+:root {
+  --paper: #f3ead7;
+  --paper-2: #fbf6ea;
+  --ink: #26211c;
+  --tomato: #ef5a3c;
+  --sun: #f6c445;
+  --teal: #1f9d8f;
+  --cobalt: #2f5bd8;
+  --pink: #e0457b;
+  --shadow: rgba(38, 33, 28, .28);
+  --display: "Arial Rounded MT Bold", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--paper);
+  /* grain de papier */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .15 0 0 0 0 .12 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  overflow-x: hidden;
+}
+.shadowed, .l, .strip span, .card-wrap, .notice, .deco { filter: drop-shadow(0 5px 0 var(--shadow)); }
+
+/* ───────── En-tête ───────── */
+.hero { position: relative; text-align: center; padding: 64px 20px 56px; isolation: isolate; }
+.hello { font-family: var(--display); margin: 0 0 6px; font-size: 1.15rem; transform: rotate(-2deg); display: inline-block;
+  background: var(--sun); padding: 4px 16px; clip-path: polygon(2% 12%, 98% 0, 100% 88%, 1% 100%); }
+h1 { margin: 10px 0 14px; line-height: 1; }
+.word { display: inline-flex; gap: clamp(4px, 1.5vw, 12px); }
+.l { display: inline-block; font-family: var(--display); font-weight: 900; font-size: clamp(3.6rem, 21vw, 8rem);
+  color: var(--c); background: var(--paper-2); padding: .02em .16em .06em; transform: rotate(var(--r));
+  clip-path: polygon(3% 6%, 97% 0, 100% 94%, 0 100%); line-height: 1.02; }
+.by { display: block; margin-top: 14px; font-family: var(--display); font-size: clamp(1.4rem, 6vw, 2.2rem);
+  transform: rotate(-1.5deg); }
+.lead { max-width: 30rem; margin: 18px auto 0; font-size: 1.1rem; }
+
+.deco { position: absolute; z-index: -1; display: block; }
+.d-circle { width: 110px; height: 110px; border-radius: 50%; background: var(--teal); left: -30px; top: 40px; }
+.d-star { width: 90px; height: 90px; background: var(--sun); right: 6%; top: 26px; transform: rotate(14deg);
+  clip-path: polygon(50% 0, 62% 34%, 98% 36%, 69% 58%, 80% 94%, 50% 72%, 20% 94%, 31% 58%, 2% 36%, 38% 34%); }
+.d-wave { width: 150px; height: 46px; right: -24px; bottom: 30px; background: var(--cobalt); transform: rotate(-8deg);
+  clip-path: polygon(0 40%, 12% 10%, 25% 40%, 37% 10%, 50% 40%, 62% 10%, 75% 40%, 87% 10%, 100% 40%, 100% 100%, 0 100%); }
+
+/* ───────── Sections ───────── */
+main { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+.shelf { padding: 28px 0 36px; }
+.strip { margin: 0 0 30px; text-align: center; font-family: var(--display); font-size: 1.5rem; }
+.strip span { display: inline-block; background: var(--ink); color: var(--paper-2); padding: 8px 28px; transform: rotate(-1.4deg);
+  clip-path: polygon(0 10%, 4% 0, 100% 6%, 98% 100%, 3% 94%); }
+.strip.alt span { background: var(--cobalt); transform: rotate(1.2deg); }
+
+/* ───────── Cartes d’apps ───────── */
+.app-list { display: grid; gap: 38px 28px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); padding-top: 14px; }
+.card-wrap { position: relative; transform: rotate(var(--rot, -1.4deg)); transition: transform .25s ease; }
+.card-wrap:nth-child(even) { --rot: 1.3deg; }
+.card-wrap::before { /* adhésif */
+  content: ""; position: absolute; z-index: 2; top: -14px; left: 50%; width: 92px; height: 28px; margin-left: -46px;
+  background: rgba(246, 196, 69, .78); transform: rotate(-4deg);
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 100% 6%, 96% 50%, 100% 94%, 8% 100%, 0 90%, 4% 50%); }
+.card-wrap:hover, .card-wrap:focus-within { transform: rotate(0) translateY(-8px); }
+
+.card { --t: 12px; display: flex; flex-direction: column; gap: 12px; padding: 34px 24px 40px; color: var(--ink); text-decoration: none;
+  background: var(--bg, var(--tomato));
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--t)) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--t) * 2) var(--t) repeat-x;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--t)) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--t) * 2) var(--t) repeat-x; }
+.card:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+.c-tomato { --bg: var(--tomato); }
+.c-sun { --bg: var(--sun); }
+.c-teal { --bg: var(--teal); }
+.c-cobalt { --bg: var(--cobalt); color: #fff; }
+.c-pink { --bg: var(--pink); }
+
+.sticker { width: 96px; height: 96px; border: 6px solid #fff; border-radius: 28px; background: #fff;
+  transform: rotate(-5deg); filter: drop-shadow(0 4px 0 var(--shadow)); }
+.card h3 { margin: 4px 0 0; font-family: var(--display); font-size: 1.7rem; line-height: 1.1; }
+.card .tagline { margin: 0; font-weight: 700; }
+.card .desc { margin: 0; font-size: .96rem; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0; padding: 0; list-style: none; }
+.pills li { background: var(--paper-2); color: var(--ink); font-size: .78rem; font-weight: 800; padding: 3px 10px;
+  clip-path: polygon(0 12%, 3% 0, 100% 8%, 97% 100%, 2% 92%); }
+.get { margin-top: 8px; align-self: flex-start; font-family: var(--display); font-size: 1.05rem; color: var(--ink);
+  background: var(--paper-2); padding: 11px 20px; transform: rotate(-1.5deg);
+  clip-path: polygon(0 10%, 3% 0, 100% 5%, 98% 100%, 2% 94%); }
+.card:hover .get { background: #fff; }
+.meta { margin: 0; font-size: .82rem; opacity: .85; }
+.note { margin: 0; font-size: .78rem; opacity: .85; }
+
+.card-wrap.soon .card { background: transparent; border: 0; padding: 40px 24px; align-items: center; justify-content: center; text-align: center;
+  min-height: 280px; -webkit-mask: none; mask: none; outline: 3px dashed rgba(38, 33, 28, .5); outline-offset: -10px; }
+.card-wrap.soon { filter: none; }
+.card-wrap.soon::before { display: none; }
+.soon .card { font-family: var(--display); font-size: 1.2rem; }
+.soon small { display: block; font-family: system-ui, sans-serif; font-size: .9rem; margin-top: 6px; opacity: .75; }
+
+.loading { grid-column: 1 / -1; text-align: center; font-family: var(--display); }
+
+/* ───────── Guide d’installation ───────── */
+.notice { background: var(--paper-2); padding: 32px 26px 40px; transform: rotate(.6deg);
+  clip-path: polygon(0 1.5%, 3% 0, 12% 1.5%, 22% 0, 34% 1.5%, 47% 0, 58% 1.5%, 70% 0, 82% 1.5%, 92% 0, 100% 1.5%, 100% 98.5%, 94% 100%, 83% 98.5%, 71% 100%, 59% 98.5%, 46% 100%, 33% 98.5%, 20% 100%, 9% 98.5%, 0 100%); }
+.notice-intro { margin: 0 0 18px; font-weight: 700; }
+.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 16px; }
+.steps li { counter-increment: s; position: relative; padding-left: 62px; min-height: 48px; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 46px; height: 46px; display: grid; place-items: center;
+  font: 900 1.4rem var(--display); color: var(--ink); background: var(--sun);
+  clip-path: polygon(50% 0, 62% 14%, 82% 10%, 86% 30%, 100% 42%, 90% 60%, 96% 80%, 76% 84%, 64% 100%, 50% 88%, 36% 100%, 24% 84%, 4% 80%, 10% 60%, 0 42%, 14% 30%, 18% 10%, 38% 14%); }
+.steps li:nth-child(even)::before { background: var(--teal); color: #fff; }
+.steps b { display: block; font-size: 1.05rem; }
+.steps span { display: block; opacity: .85; font-size: .95rem; }
+details { margin-top: 20px; }
+summary { cursor: pointer; font-weight: 800; }
+details p { margin: 8px 0 0; opacity: .85; }
+
+footer { text-align: center; padding: 20px 20px 56px; }
+.credits { display: inline-block; margin: 0; font-family: var(--display); background: var(--ink); color: var(--paper-2);
+  padding: 10px 26px; transform: rotate(-1deg); clip-path: polygon(0 12%, 3% 0, 100% 8%, 98% 100%, 2% 90%); }
+
+@media (max-width: 560px) {
+  .d-wave { bottom: -22px; width: 120px; }
+  .d-circle { width: 84px; height: 84px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .d-star { animation: wob 7s ease-in-out infinite; }
+  .d-circle { animation: wob 9s ease-in-out infinite reverse; }
+  @keyframes wob { 50% { transform: translateY(10px) rotate(24deg); } }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

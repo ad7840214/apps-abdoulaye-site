@@ -1,0 +1,18 @@
+{
+  "owner": "Abdoulaye Diallo",
+  "repo": "ad7840214/apps-abdoulaye",
+  "apps": [
+    {
+      "id": "faso-code",
+      "name": "Faso Code",
+      "tagline": "Vos codes USSD, un toucher et c’est composé.",
+      "description": "Orange, Moov Africa, Telecel : solde, internet, Mobile Money, recharge. Plus besoin de demander à quelqu’un.",
+      "icon": "assets/faso-code.png",
+      "color": "tomato",
+      "tag": "faso-code",
+      "file": "FasoCode.apk",
+      "labels": ["Android", "Gratuit", "Sans pub"],
+      "note": "Non affilié aux opérateurs."
+    }
+  ]
+}

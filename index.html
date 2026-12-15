@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les apps d’Abdoulaye</title>
+  <meta name="description" content="Des applications Android faites main par Abdoulaye Diallo. Touchez une app pour la télécharger.">
+  <meta name="theme-color" content="#f3ead7">
+  <meta property="og:title" content="Les apps d’Abdoulaye">
+  <meta property="og:description" content="Des applications Android faites main. Touchez une app pour la télécharger.">
+  <meta property="og:image" content="assets/faso-code.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 8l52-2-3 50-49 2z' fill='%23ef5a3c'/%3E%3Cpath d='M32 14l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z' fill='%23f6c445'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <i class="deco d-circle" aria-hidden="true"></i>
+    <i class="deco d-star" aria-hidden="true"></i>
+    <i class="deco d-wave" aria-hidden="true"></i>
+
+    <p class="hello">Bienvenue chez</p>
+    <h1 aria-label="Les apps d’Abdoulaye">
+      <span class="word" aria-hidden="true">
+        <b class="l" style="--c:#ef5a3c;--r:-4deg">A</b><b class="l" style="--c:#2f5bd8;--r:3deg">P</b><b class="l" style="--c:#1f9d8f;--r:-2deg">P</b><b class="l" style="--c:#e0457b;--r:5deg">S</b>
+      </span>
+      <span class="by" aria-hidden="true">d’Abdoulaye</span>
+    </h1>
+    <p class="lead">Des petites applications Android, faites main.<br>Touchez-en une pour la télécharger.</p>
+  </header>
+
+  <main>
+    <section class="shelf" aria-labelledby="apps-title">
+      <h2 id="apps-title" class="strip"><span>Les applis</span></h2>
+      <div id="app-list" class="app-list" aria-live="polite">
+        <p class="loading">Je découpe tout ça…</p>
+      </div>
+    </section>
+
+    <section id="installer" class="shelf" aria-labelledby="install-title">
+      <h2 id="install-title" class="strip alt"><span>Comment installer ?</span></h2>
+      <div class="notice">
+        <p class="notice-intro">C’est un fichier à installer, comme une photo : 4 gestes et c’est fait.</p>
+        <ol class="steps">
+          <li><b>Touchez une app</b><span>Le téléchargement démarre. Si Chrome demande « Garder ce fichier ? », répondez <em>Télécharger quand même</em>.</span></li>
+          <li><b>Ouvrez le fichier</b><span>Depuis la notification, ou l’app <em>Fichiers</em> puis <em>Téléchargements</em>.</span></li>
+          <li><b>Autorisez l’installation</b><span>Si Android la bloque : <em>Paramètres</em>, puis <em>Autoriser depuis cette source</em>, puis retour en arrière.</span></li>
+          <li><b>Touchez « Installer »</b><span>Si Play Protect avertit : <em>Plus de détails</em>, puis <em>Installer quand même</em>.</span></li>
+        </ol>
+        <details>
+          <summary>Pourquoi ces avertissements ?</summary>
+          <p>Android prévient pour toute app qui ne vient pas du Play Store. Téléchargez mes apps uniquement depuis ce site. Elles ne contiennent ni pub ni suivi.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="credits">Fait main par <b>Abdoulaye Diallo</b> × Claude</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
