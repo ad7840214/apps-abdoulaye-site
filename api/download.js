@@ -27,6 +27,11 @@ export default async function handler(request) {
   } catch {
     return new Response('Téléchargement momentanément indisponible. Réessayez.', { status: 502 });
   }
+  if (url.searchParams.get('debug') === '1') {
+    return new Response(JSON.stringify({ status: upstream.status, headers: Object.fromEntries(upstream.headers) }, null, 1), {
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    });
+  }
   if (!(upstream.status === 200 || upstream.status === 206)) {
     return new Response('Fichier introuvable.', { status: upstream.status === 404 ? 404 : 502 });
   }
