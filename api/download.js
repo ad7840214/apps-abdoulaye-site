@@ -35,7 +35,9 @@ export default async function handler(request) {
     'Content-Type': 'application/vnd.android.package-archive',
     'Content-Disposition': `attachment; filename="${file}"`,
     'Accept-Ranges': 'bytes',
-    'Cache-Control': 'public, max-age=0, s-maxage=60',
+    // Jamais de cache : une réponse partielle (Range) ne doit pas être resservie
+    // comme un fichier complet.
+    'Cache-Control': 'no-store',
   });
   for (const h of ['content-length', 'content-range', 'etag']) {
     const v = upstream.headers.get(h);
