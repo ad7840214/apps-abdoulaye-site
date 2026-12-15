@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/dl/:tag/:file", "destination": "/api/download?tag=:tag&file=:file" }
+  ]
+}

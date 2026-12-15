@@ -12,7 +12,9 @@ const el = (tag, attrs = {}, ...kids) => {
   return n;
 };
 
-const downloadUrl = (repo, app) => `https://github.com/${repo}/releases/download/${app.tag}/${app.file}`;
+// Lien principal : relayé par ce site (même domaine). Lien de secours : directement sur GitHub.
+const downloadUrl = (app) => `/dl/${app.tag}/${app.file}`;
+const githubUrl = (repo, app) => `https://github.com/${repo}/releases/download/${app.tag}/${app.file}`;
 const mb = (bytes) => Math.round(bytes / 1048576) + ' Mo';
 
 async function releaseInfo(repo, tag) {
@@ -38,7 +40,7 @@ function renderApp(app, repo, info) {
 
   const card = el('a', {
       class: `card c-${app.color || 'tomato'}`,
-      href: downloadUrl(repo, app),
+      href: downloadUrl(app),
       download: app.file,
       rel: 'noopener',
       'aria-label': `Télécharger ${app.name}`,
@@ -52,7 +54,8 @@ function renderApp(app, repo, info) {
     ...(meta.length ? [el('p', { class: 'meta', text: meta.join(' · ') })] : []),
     ...(app.note ? [el('p', { class: 'note', text: app.note })] : []),
   );
-  return el('div', { class: 'card-wrap' }, card);
+  const backup = el('a', { class: 'backup', href: githubUrl(repo, app), rel: 'noopener', text: 'Ça bloque ? Lien de secours' });
+  return el('div', { class: 'card-wrap' }, card, backup);
 }
 
 const soonCard = () =>
