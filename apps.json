@@ -33,6 +33,22 @@
         "Sans pub"
       ],
       "note": "Coefficients A2 vérifiés ; A1, C et D estimés."
+    },
+    {
+      "id": "decompteci",
+      "name": "Décompte CI",
+      "tagline": "Combien de jours avant le BAC ?",
+      "description": "De la 6e à la Terminale en Côte d’Ivoire : les jours avant les vacances, la fin du trimestre, le BEPC ou le BAC, et vos propres dates de devoirs.",
+      "icon": "assets/decompteci.png",
+      "color": "cobalt",
+      "tag": "decompteci",
+      "file": "DecompteCI.apk",
+      "labels": [
+        "Android",
+        "Gratuit",
+        "Sans pub"
+      ],
+      "note": "Non officielle : dates du ministère relayées par la presse."
     }
   ]
 }
