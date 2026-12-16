@@ -48,8 +48,8 @@ function renderApp(app, repo, info) {
     el('p', { class: 'tagline', text: app.tagline }),
     el('p', { class: 'desc', text: app.description }),
     el('ul', { class: 'pills' }, ...(app.labels || []).map((t) => el('li', { text: t }))),
-    el('span', { class: 'get', text: '⬇  Toucher pour télécharger' }),
-    ...(meta.length ? [el('p', { class: 'meta', text: meta.join(' · ') })] : []),
+    el('span', { class: 'get', text: 'Télécharger' }),
+    ...(meta.length ? [el('p', { class: 'meta' }, ...meta.map((t) => el('span', { text: t })))] : []),
     ...(app.note ? [el('p', { class: 'note', text: app.note })] : []),
   );
   return el('div', { class: 'card-wrap' }, card);
